@@ -16,15 +16,15 @@ function getComputerChoice(){
 
 }
 
-function getHumanChoice(){
-    let humanChoice = prompt("Choose: ");
-    humanChoice = humanChoice.toLowerCase();
-    return humanChoice;
+
+function playRound(event){
+    human = event.target.innerText.toLowerCase();
+    computer = getComputerChoice();
+
+    
 
 
 
-}
-function playRound(human, computer){
     if(human == "rock" && computer == "rock"){
         console.log("Draw");
     }
@@ -58,40 +58,27 @@ function playRound(human, computer){
         console.log("you win");
         humanScore++;
     }
+
+    let rockButton = document.querySelector("rock-button");
+    let paperButton = document.querySelector("paper-button");
+    let scissorsButton = document.querySelector("scissors-button");
+
+    let playerScoreDisplay = document.querySelector("player-score-display");
+    let computerScoreDisplay = document.querySelector("computer-score-display");
+
+    rockButton.addEventListener("click", playRound(event));
+    paperButton.addEventListener("click", playRound(event));
+    scissorsButton.addEventListener("click", playRound(event));
+
     
 
 
-}
-
-function playGame(){
-    
-    for (let i = 0; i < 5; i++){
-        let humanPick = getHumanChoice();
-        let computerPick = getComputerChoice();
-        playRound(humanPick, computerPick);
-
-        
-    }
-    console.log(`Human score: ${humanScore}`);
-    console.log(`Computer score: ${computerScore}`);
 
 
 
 
 }
-let humanScore = 0;
-let computerScore = 0;
-playGame();
-if (humanScore > computerScore){
-    console.log("You win");
 
-}
-else if (humanScore < computerScore){
-    console.log("You lose");
-}
-else{
-    console.log("Draw")
-}
 
 
 
