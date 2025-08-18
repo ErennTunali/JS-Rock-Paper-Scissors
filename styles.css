@@ -39,9 +39,20 @@
     flex-direction: column;
     align-items: center;
 }
-.computer-score-display, .player-score-display{
+.computer-score-display, .player-score-display, .round-status{
     font-size: 40px;
 
 }
+.choice-display{
+    display: flex;
+    justify-content: center;
+    gap: 250px;
 
+}
+.choice-display p{
+    font-size: 30px;
+}
+.game-status{
+    font-size: 30px;
+}
 

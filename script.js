@@ -16,59 +16,110 @@ function getComputerChoice(){
 
 }
 
+let rockButton = document.querySelector(".rock-button");
+let paperButton = document.querySelector(".paper-button");
+let scissorsButton = document.querySelector(".scissors-button");
+
+let playerScoreDisplay = document.querySelector(".player-score-display");
+let computerScoreDisplay = document.querySelector(".computer-score-display");
+
+let humanChoiceDisplay = document.querySelector(".human-choice-display");
+let computerChoiceDisplay = document.querySelector(".computer-choice-display");
+
+let roundStatusDisplay = document.querySelector(".round-status");
+let gameStatusDisplay = document.querySelector(".game-status");
+
+let displayContainer = document.querySelector(".score-display");
+
+
+let humanScore = 0;
+let computerScore = 0;
+
+
+
+
 
 function playRound(event){
     human = event.target.innerText.toLowerCase();
     computer = getComputerChoice();
+    
+    humanChoiceDisplay.innerText = `Your choice: ${human}`;
+    computerChoiceDisplay.innerText = `Computer choice: ${computer}`;
+
+
 
     
 
 
 
     if(human == "rock" && computer == "rock"){
-        console.log("Draw");
+        roundStatusDisplay.innerText = "Round Winner: Draw";
+
     }
     else if(human == "rock" && computer == "paper"){
-        console.log("You lose");
+        roundStatusDisplay.innerText = "Round Winner: Computer";
         computerScore ++;
     }
     else if (human == "rock" && computer == "scissors"){
-        console.log("you win");
+        roundStatusDisplay.innerText = "Round Winner: Player";
         humanScore ++;
     }
     else if (human == "paper" && computer == "paper"){
-        console.log("draw");
+        
+        roundStatusDisplay.innerText = "Round Winner: Draw";
+
     }
     else if (human == "paper" && computer == "rock"){
-        console.log("you win");
+        
+        roundStatusDisplay.innerText = "Round Winner: Player";
         humanScore++;
     }
     else if (human == "paper" && computer == "scissors"){
-        console.log("you lose");
+        
+        roundStatusDisplay.innerText = "Round Winner: Computer";
         computerScore++;
     }
     else if (human == "scissors" && computer == "scissors"){
-        console.log("draw");
+        
+        roundStatusDisplay.innerText = "Round Winner: Draw";
+
     }
     else if (human == "scissors" && computer == "rock"){
-        console.log("you lose");
+        roundStatusDisplay.innerText = "Round Winner: Computer";
         computerScore++;
     }
     else if (human == "scissors" && computer == "paper"){
-        console.log("you win");
+        
+        roundStatusDisplay.innerText = "Round Winner: Player";
         humanScore++;
     }
 
-    let rockButton = document.querySelector("rock-button");
-    let paperButton = document.querySelector("paper-button");
-    let scissorsButton = document.querySelector("scissors-button");
+    playerScoreDisplay.innerText = `Player: ${humanScore}`;
+    computerScoreDisplay.innerText = `Computer: ${computerScore}`;
 
-    let playerScoreDisplay = document.querySelector("player-score-display");
-    let computerScoreDisplay = document.querySelector("computer-score-display");
+    if (humanScore === 3 || computerScore === 3){
+        rockButton.disabled = true;
+        paperButton.disabled = true;
+        scissorsButton.disabled = true;
+        if(humanScore === 3){
+            gameStatusDisplay.innerText = "You win!";
 
-    rockButton.addEventListener("click", playRound(event));
-    paperButton.addEventListener("click", playRound(event));
-    scissorsButton.addEventListener("click", playRound(event));
+        }
+        else{
+            gameStatusDisplay.innerText = "Computer wins the game.";
+        }
+        addRestartButton();
+
+
+
+
+
+
+
+
+    }
+
+
 
     
 
@@ -78,6 +129,60 @@ function playRound(event){
 
 
 }
+function addRestartButton(){
+
+    let restartButton = document.createElement("button");
+    restartButton.innerText = "Restart";
+    restartButton.style.backgroundColor = "lightblue";
+    restartButton.style.height = "60px";
+    restartButton.style.width = "200px";
+    displayContainer.appendChild(restartButton);
+
+
+
+    function restart(){
+        humanScore = 0;
+        computerScore = 0;
+        humanChoiceDisplay.innerText = "Your choice: ";
+        computerChoiceDisplay.innerText = "Computer choice: ";
+
+        roundStatusDisplay.innerText = "Round Winner: ";
+        computerScoreDisplay.innerText = "Computer: 0";
+        playerScoreDisplay.innerText = "Player: 0";
+
+        rockButton.disabled = false;
+        paperButton.disabled = false;
+        scissorsButton.disabled = false;
+
+        restartButton.remove();
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    restartButton.addEventListener("click", restart);
+
+
+}
+
+
+
+rockButton.addEventListener("click", playRound);
+paperButton.addEventListener("click", playRound);
+scissorsButton.addEventListener("click", playRound);
+
 
 
 
